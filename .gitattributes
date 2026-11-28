@@ -1,0 +1,9 @@
+# 统一换行，避免 Windows 下 CRLF 反复改动
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
