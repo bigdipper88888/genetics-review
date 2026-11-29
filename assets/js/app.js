@@ -436,6 +436,12 @@
       (q.kind === 'judge' ? '<span style="font-size:11.5px;color:var(--ink3)">逐项判断</span>' : '') + '</div>';
     html += '<div class="qstem">' + rich(q.stem) + '</div>';
 
+    if (q.fig) {
+      html += '<figure class="qfig">' +
+        '<img src="' + esc(q.fig) + '" alt="第 ' + esc(q.no) + ' 题配图" data-act="zoom" loading="lazy">' +
+        '<figcaption>点图放大</figcaption></figure>';
+    }
+
     if (q.kind === 'judge') {
       html += '<div class="judge-list">';
       q.opts.forEach(function (o, idx) {
@@ -696,11 +702,29 @@
     app.innerHTML = html;
   }
 
+  /* ---------- 配图放大 ---------- */
+  var zoomEl = null;
+  function openZoom(src) {
+    if (!zoomEl) {
+      zoomEl = document.createElement('div');
+      zoomEl.className = 'figzoom';
+      zoomEl.innerHTML = '<img alt="题目配图">';
+      zoomEl.addEventListener('click', function () { zoomEl.className = 'figzoom'; });
+      document.body.appendChild(zoomEl);
+    }
+    zoomEl.querySelector('img').src = src;
+    zoomEl.className = 'figzoom on';
+  }
+
   /* ---------- 事件 ---------- */
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-act]');
     if (!t) return;
     var act = t.getAttribute('data-act');
+    if (act === 'zoom') {
+      openZoom(t.getAttribute('src'));
+      return;
+    }
     if (act === 'opt') {
       if (!S || S.submitted) return;
       var q = currentQuestion(), l = t.getAttribute('data-l');

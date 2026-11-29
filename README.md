@@ -28,6 +28,7 @@
 | 按板块复习 | 10 个板块，先看「知识要点」，再按顺序刷题 |
 | 三种题型 | 单选、多选、2026 新题型「判断正误」（A—D 逐项判 T/F，逐项给理由） |
 | 逐题解析 | 每题固定四段：答案 → 考点 → 解析 → 易错提醒 |
+| 题目配图 | 8 道题的表格 / 棒眼 / 小提琴图 / 节律曲线 / 基因矩阵从原卷裁出，卡片内显示，**点图全屏放大** |
 | 错题本 | 答错自动收录、可重练；答对后自动移出 |
 | 进度与正确率 | 首页 / 板块内显示完成度，数据存在本机 |
 | 知识速查 | 7 组公式与结论 |
@@ -47,6 +48,7 @@ genetics-review/                # 网页版
 │   ├── css/style.css           # 含 Chrome 61 兼容层
 │   ├── js/{app.js,data.js}     # 与 minitool 版同一份
 │   ├── icons/                  # SVG / PNG / ICO
+│   ├── img/q/                  # 8 张题目配图（WebP，共约 130 KB）
 │   └── img/share-cover.png     # 小红书封面 1080×1440
 ├── docs/                       # README 预览图
 ├── LICENSE / README.md
@@ -130,7 +132,8 @@ window.GT_DATA = {
   sections: [ { id, num, title, intro, count,
                 subs: [ { id, title, points: ["…"], qids: ["2024-79"] } ] } ],
   questions: [ { id, year, no, kind,        // single | multi | judge
-                 kindLabel, stem, opts, answer,   // judge 用 "TFFF"；multi 用 "AC"
+                 kindLabel, stem, fig,        // fig 为配图相对路径，可留空
+                 opts, answer,                // judge 用 "TFFF"；multi 用 "AC"
                  detail: ["A．F——…"], kp: ["…"], analysis: ["…"], tip: "…",
                  section, sub } ],
   cheatsheet: [ { title, items: ["…"] } ]
@@ -138,6 +141,8 @@ window.GT_DATA = {
 ```
 
 新增一题：往 `questions` 加一条 → 把 `id` 加进对应 `subs[].qids` → 改 `sections[].count` 与 `meta.total`。
+
+有图的题目加 `fig: "assets/img/q/xxx.webp"`，图片放 `assets/img/q/`（网页版与小工具版用同一相对路径）。配图由原卷裁出：2026 卷按 PDF 内嵌图 bbox 精确裁剪，2024 卷按比例裁后自动去白边，统一转 WebP（quality 82）。
 
 正文支持轻量标记：`X^D` → 上标，`^{R H}` → 多字符上标，`p_m` → 下标，渲染时转成 `<sup>/<sub>`。
 
